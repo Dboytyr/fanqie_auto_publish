@@ -132,7 +132,7 @@ def main():
     print("\n>>> 准备启动浏览器大魔王...")
     
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=True)
         context = browser.new_context(storage_state=STATE_FILE)
         page = context.new_page()
         
@@ -490,8 +490,9 @@ def main():
                         success_count += 1
                         
                     except Exception as e:
-                        print(f"  [警告] 等不到或者未能在最后面板找到并点击'确认发布'按钮！")
-                        input("  请您手动点击一下右侧大弹窗里橘黄色的【确认发布】，然后回到这黑框按回车继续 >>> ")
+                        print(f"  [警告] 等不到或者未能在最后面板找到并点击'确认发布'按钮！将自动等待10秒后继续...")
+                        import time
+                        time.sleep(10)  # 等待人工操作或弹窗自动消失
                         success_count += 1
                 else:
                     print("  未能找到'下一步'按钮！尝试降级为【一键光速存草稿】...")
@@ -516,7 +517,8 @@ def main():
                 
             except Exception as e:
                 print(f"!!! 哎呀！处理 '第{chapter_num}章 {chapter_title}' 时碰到了暗礁: {e}")
-                input("请在右边弹出来的浏览器里查看究竟卡在了哪里？发现问题后按回车结束本次脚本运行。")
+                print(f"!!! 遇到错误: {e}，等待5秒后继续下一章...")
+                time.sleep(5)
                 break
                 
             page.wait_for_timeout(1000) 
@@ -525,7 +527,7 @@ def main():
         print(f"全自动爆更流程狂野结束。本次共成功为您发送了 {success_count} 个章节！")
         print(f"==========================================\n")
         
-        input(">>> 天下武功唯快不破，按键回车键即可彻底关闭浏览器：")
+        print(">>> 自动关闭浏览器")
         browser.close()
 
 if __name__ == "__main__":

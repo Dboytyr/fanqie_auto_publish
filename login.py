@@ -7,7 +7,7 @@ def login():
     print("准备启动浏览器...")
     with sync_playwright() as p:
         # 打开 Chromium 浏览器，非无头模式（需要您看到界面扫码）
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=True)
         
         if os.path.exists(STATE_FILE):
             print(f"找到已有的 {STATE_FILE}，将加载现有登录状态尝试打开...")
